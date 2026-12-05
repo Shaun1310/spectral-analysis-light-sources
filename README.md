@@ -1,2 +1,74 @@
-# spectral-analysis-light-sources
-Emission spectra of six light sources (CFL, white LED, mobile flashlight, green LED, green laser, incandescent lamp) recorded with a fibre optic spectrometer. Includes CSV data, Python plots, LaTeX report and a Blender model of the setup.
+# Spectral Analysis of Light Sources
+
+Emission spectra of six light sources, recorded with a portable fibre optic spectrometer and analysed to compare how each source produces light.
+
+![Emission spectra of the six sources](figures/spectra.png)
+
+## Light sources
+
+Compact fluorescent lamp (CFL), household LED, mobile flashlight, green LED, green laser and incandescent lamp.
+
+## Experimental setup
+
+![Schematic model of the experimental setup](report/experimental_setup.png)
+
+*Schematic model made in Blender (not to scale).*
+
+Light from each source is carried by an optical fibre to the spectrometer, which is connected to a computer running SpectraLab.
+
+| Setting | Value |
+|---|---|
+| Exposure time | 400 ms |
+| Gain | 2 |
+| Capture mode | Single shot |
+| Wavelength range | 400 to 899.5 nm |
+| Step | 0.5 nm |
+| Intensity | Arbitrary units |
+
+## Results
+
+| Source | Strongest peak (nm) | Other peaks (nm) | Photon energy (eV) | FWHM (nm) |
+|---|---|---|---|---|
+| CFL | 543.5 | 432.5, 574.0, 608.0 | 2.28 | 2.6 |
+| Household LED | 574.0 | 453.5 | 2.16 | 142 |
+| Mobile flashlight | 595.0 | 451.5 | 2.08 | 132 |
+| Green LED | 570.5 | none | 2.17 | 14.7 |
+| Green laser | 530.0 | 801.5 | 2.34 | 1.7 |
+| Incandescent lamp | 687.5 | 771.5, 821.5 | 1.80 | not quoted |
+
+The values are those in the report.
+
+- **CFL:** sharp lines over a continuum, consistent with mercury and rare-earth phosphor emission.
+- **White LEDs:** a blue peak from the LED chip and a broad band from the phosphor.
+- **Green LED:** a single band.
+- **Green laser:** a narrow line, with a weaker infrared peak consistent with leaked pump light from a DPSS laser.
+- **Incandescent lamp:** broad emission with humps and dips whose cause this measurement cannot identify.
+
+**Limitations:** the wavelength calibration was not checked against a reference lamp, and intensity was not calibrated. Peak heights should not be used to compare brightness between sources.
+
+**Laser safety:** the infrared peak is nearly invisible to the eye.
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| `data/` | Spectrometer CSV files |
+| `plot_spectra.py` | Plots the spectra and lists the strongest peaks |
+| `plot_spectra.ipynb` | The same analysis as a notebook |
+| `figures/` | Plot produced by the script |
+| `report/` | Report (PDF and LaTeX source) with the Origin graphs |
+| `setup/` | Blender model of the setup |
+
+## Usage
+
+```bash
+pip install -r requirements.txt
+python plot_spectra.py
+```
+
+Run it from the repository folder. The Python plots are an addition to the Origin graphs in the report.
+
+## Author
+
+**Shaun Shoby**
+MSc Physics, CUSAT
