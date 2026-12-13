@@ -1,6 +1,6 @@
 # Spectral Analysis of Light Sources
 
-Emission spectra of six light sources, recorded with a portable fibre optic spectrometer and analysed to compare how each source produces light.
+Emission spectra of six light sources, recorded with a portable fibre optic spectrometer and analysed to compare how each source produces light. The spectra were plotted in Origin for the report, and also with Python (matplotlib) in this repository.
 
 ![Emission spectra of the six sources](figures/spectra.png)
 
@@ -36,7 +36,7 @@ Light from each source is carried by an optical fibre to the spectrometer, which
 | Green laser | 530.0 | 801.5 | 2.34 | 1.7 |
 | Incandescent lamp | 687.5 | 771.5, 821.5 | 1.80 | not quoted |
 
-The values are those in the report.
+The values are those in the report. `plot_spectra.py` measures the FWHM above the minimum of each spectrum, so its widths differ slightly from the report (for example 140.9 nm instead of 142 nm for the household LED, and 14.1 nm instead of 14.7 nm for the green LED). The peak positions and photon energies are identical.
 
 - **CFL:** sharp lines over a continuum, consistent with mercury and rare-earth phosphor emission.
 - **White LEDs:** a blue peak from the LED chip and a broad band from the phosphor.
@@ -48,6 +48,11 @@ The values are those in the report.
 
 **Laser safety:** the infrared peak is nearly invisible to the eye.
 
+## Plotting
+
+- **Origin:** all six spectra were plotted in Origin for the report. The graphs are in [`report/origin_graphs/`](report/origin_graphs/) and are used in [`report/report.pdf`](report/report.pdf).
+- **Python:** `plot_spectra.py` and `plot_spectra.ipynb` redraw the same spectra with matplotlib and list the strongest peaks. This is the figure at the top of this page.
+
 ## Repository structure
 
 | Path | Contents |
@@ -56,7 +61,7 @@ The values are those in the report.
 | `plot_spectra.py` | Plots the spectra and lists the strongest peaks |
 | `plot_spectra.ipynb` | The same analysis as a notebook |
 | `figures/` | Plot produced by the script |
-| `report/` | Report (PDF and LaTeX source) with the Origin graphs |
+| `report/` | Report (PDF), the setup schematic, and the graphs made in Origin (`origin_graphs/`) |
 | `setup/` | Blender model of the setup |
 
 ## Usage
